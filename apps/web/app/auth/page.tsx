@@ -41,16 +41,21 @@ export default function AuthPage() {
         reset()
     }, [mode, reset])
 
+    const baseUrl = process.env.NEXT_PUBLIC_HTTP_URL || "http://localhost:3002";
+
     const onSubmit = async (data: any) => {
         try {
             console.log("here")
             let response = null
-            response = await fetch(`http://localhost:3002/${mode}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data),
-                credentials: "include",
-            })
+            response = await fetch(
+            `${baseUrl}/${mode}`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data),
+                    credentials: "include",
+                }
+            )
             console.log("here")
             if (!response.ok) {
                 if (response.status === 400) {
@@ -73,7 +78,8 @@ export default function AuthPage() {
                         message: "Sign in failed: User doesnt't exist",
                     })
                 } else {
-                    alert("Unexpected server error , Please try again later")
+                    console.log(response)
+                    alert("Unexpected server error , Please try again later ")
                 }
                 return
             }

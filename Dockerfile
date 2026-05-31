@@ -1,25 +1,43 @@
-# Base Image
-FROM node:24-alpine AS base
+FROM node:20-bookworm-slim AS base
 
-# Enable pnpm
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+
 RUN corepack enable
-RUN apk add --no-cache python3 make g++ git
 
-WORKDIR /BetterDraw
+WORKDIR /app
 
-# Copy 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY . .
+FROM base AS deps
 
-# Run 
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .npmrc ./
+COPY apps/web/package.json apps/web/package.json
+COPY apps/http/package.json apps/http/package.json
+COPY apps/ws/package.json apps/ws/package.json
+COPY packages/common/package.json packages/common/package.json
+COPY packages/db/package.json packages/db/package.json
+COPY packages/ui/package.json packages/ui/package.json
+COPY packages/eslint-config/package.json packages/eslint-config/package.json
+COPY packages/typescript-config/package.json packages/typescript-config/package.json
+
 RUN pnpm install --frozen-lockfile
 
-# Generate
-WORKDIR /BetterDraw/packages/db
-RUN npx prisma generate --schema=./prisma/schema.prisma
+FROM deps AS build
 
-WORKDIR /BetterDraw
-EXPOSE 3000 8080 3002
+ARG NEXT_PUBLIC_HTTP_URL=http://localhost:3002
+ARG NEXT_PUBLIC_WS_URL=ws://localhost:8080
 
-# Command 
-CMD ["pnpm", "run", "dev"]
+ENV NEXT_PUBLIC_HTTP_URL=$NEXT_PUBLIC_HTTP_URL
+ENV NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL
+
+COPY . .
+
+RUN pnpm --filter @repo/db exec prisma generate
+RUN pnpm build
+
+FROM base AS runner
+
+ENV NODE_ENV=production
+
+COPY --from=build /app /app
+
+EXPOSE 3000 3002 8080

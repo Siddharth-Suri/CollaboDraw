@@ -2,14 +2,13 @@ import WebSocket, { WebSocketServer } from "ws"
 import { prisma } from "@repo/db/client"
 import cookie from "cookie"
 import jwt, { JwtPayload } from "jsonwebtoken"
-import { JWT_SECRET } from "./config.js"
+import { JWT_SECRET, WS_PORT } from "./config.js"
 import {
     CascadeValue,
     UserConnection,
     messageCreateFunction,
     updateUser,
 } from "./lib.js"
-import { getValues, storeValues } from "http/redis"
 import { cookieUser } from "http/lib"
 
 // TODO : FIX FOREIGN KEY CONSTRAINT , MAKE SURE ROOM ISNT IMMEDIATELY DELETED AND DELTED AFTER SUPPOSE 1 DAY OF NO MEMBERS
@@ -18,7 +17,7 @@ import { cookieUser } from "http/lib"
 // 1 . add a queue to slowly update messages to the db
 // 3 . GAME CHANGER : add Redis or Kafka or BOTH
 
-const wss = new WebSocketServer({ port: 8080 })
+const wss = new WebSocketServer({ port: WS_PORT })
 
 const user: Map<number, UserConnection[]> = new Map([])
 

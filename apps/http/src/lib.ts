@@ -19,12 +19,14 @@ export async function checkUserExists({
     let userExists: User | null = null
 
     try {
+        console.log("User Checking")
         userExists = await prisma.user.findFirst({
             where: {
                 OR: [{ username: username }, { email: email }],
             },
         })
     } catch {
+        console.log("Failed User already exists")
         throw Error
     }
 

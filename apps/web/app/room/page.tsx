@@ -14,8 +14,8 @@ export default function Room() {
     async function callHandler(mode: "join" | "create") {
         const url =
             mode === "create"
-                ? "http://localhost:3002/createroom"
-                : "http://localhost:3002/verifyroom"
+                ? `${process.env.NEXT_PUBLIC_HTTP_URL}/createroom`
+                : `${process.env.NEXT_PUBLIC_HTTP_URL}/verifyroom`
 
         const payload =
             mode === "create"

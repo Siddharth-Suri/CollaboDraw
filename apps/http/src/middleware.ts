@@ -1,10 +1,12 @@
 import { NextFunction, Request, Response } from "express"
-import jwt, { JwtPayload } from "jsonwebtoken"
+import jwt from "jsonwebtoken"
 import { JWT_SECRET } from "./config.js"
-import client from "./redis.js"
+import { getRedisClient } from "./redis.js"
 
-const requests: Map<string, { count: number; timeout: NodeJS.Timeout }> =
-    new Map()
+const RATE_LIMIT_WINDOW_SECONDS = Number(
+    process.env.RATE_LIMIT_WINDOW_SECONDS ?? 60
+)
+const RATE_LIMIT_MAX_REQUESTS = Number(process.env.RATE_LIMIT_MAX_REQUESTS ?? 80)
 
 export const roomMiddleware = (
     req: Request,
@@ -34,26 +36,32 @@ export const roomMiddleware = (
     }
 }
 
-export const rateLimmiterMiddleware = async (
+export const rateLimiterMiddleware = async (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
     try {
-        const ipAddress = req.ip
+        const client = await getRedisClient()
+        const ipAddress = req.ip ?? req.socket.remoteAddress ?? "unknown"
         const key = `ratelimit:${ipAddress}`
         const requests = await client.incr(key)
+
         if (requests === 1) {
-            await client.expire(key, 80)
+            await client.expire(key, RATE_LIMIT_WINDOW_SECONDS)
         }
-        if (requests > 80) {
-            console.log("Too many requests")
-            res.status(429).json({ msg: "Too many requests" })
+
+        if (requests > RATE_LIMIT_MAX_REQUESTS) {
+            return res.status(429).json({
+                msg: "Too many requests",
+            })
         }
-        console.log("Passed")
-        next()
+
+        return next()
     } catch (e) {
-        console.log("Rate limiter error" + e)
-        next()
+        console.error("Rate limiter error", e)
+        return next()
     }
 }
+
+export const rateLimmiterMiddleware = rateLimiterMiddleware

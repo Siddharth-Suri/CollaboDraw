@@ -56,18 +56,21 @@ export default function Chat() {
     useEffect(() => {
         async function credentials() {
             console.log("Connecting...")
-            ws = new WebSocket("ws://localhost:8080/")
+            ws = new WebSocket(process.env.NEXT_PUBLIC_WS_URL as string)
             ws.onopen = async () => {
                 console.log("Connected to server")
                 setSocket(ws)
                 console.log("2nd effect")
                 console.log(roomIdRef)
-                const res = await fetch("http://localhost:3002/messages", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(roomIdRef),
-                    credentials: "include",
-                })
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_HTTP_URL}/messages`,
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(roomIdRef),
+                        credentials: "include",
+                    }
+                )
                 console.log("Fetch ran ")
                 if (!res.ok) return
                 // need to be state instead of server memory

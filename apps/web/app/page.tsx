@@ -1,4 +1,3 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Wifi, Zap } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -83,16 +82,14 @@ const Hero115 = ({
     )
 }
 
-export { Hero115 }
-
-export function GitHub() {
+function GitHubIcon() {
     return (
         <div className="bg-white rounded-2xl border-0">
             <img src="https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png"></img>
         </div>
     )
 }
-export function RightUpArrow() {
+function RightUpArrow() {
     return (
         <div>
             <svg
@@ -117,7 +114,7 @@ export default function Home() {
     return (
         <div className="flex items-center justify-center">
             <Hero115
-                icon={<GitHub />}
+                icon={<GitHubIcon />}
                 heading="Hermit : The Real Time Secure Chat App"
                 description="Blazingly fast and scalable — powered by Next.js, WebSockets, Redis, PostgreSQL, Node.js, Tailwind, and Shadcn UI."
                 button={{

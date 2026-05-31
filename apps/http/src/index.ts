@@ -1,6 +1,6 @@
 import express, { Response } from "express"
 import jwt from "jsonwebtoken"
-import { JWT_SECRET } from "./config.js"
+import { HTTP_PORT, JWT_SECRET } from "./config.js"
 import { roomMiddleware, rateLimmiterMiddleware } from "./middleware.js"
 import { prisma } from "@repo/db/client"
 import { SignUpSchema, SignInSchema, roomSchema } from "@repo/common/types"
@@ -15,9 +15,10 @@ import { cookieUser } from "./lib.js"
 // import { getValues } from "./redis.js"
 
 const app = express()
-const port = 3002
 const saltRounds = 7
 
+console.log(process.cwd());
+console.log(process.env.JWT_SECRET);
 app.use(cookieParser())
 app.use(express.json())
 app.use(
@@ -46,21 +47,21 @@ app.post("/signup", async (req, res) => {
     }
 
     console.log("here 24")
-    console.log("here 23")
     const userExists = await checkUserExists({
         username: credentials.data.username,
         email: credentials.data.email,
     })
-    console.log("here 3")
-
+    console.log("here 3" + userExists)
+    
     if (userExists) {
         return res.status(409).json({
             msg: "User already Exists ",
         })
     }
+    console.log("here 4")
 
     const hashedPassword = await hashMyPassword(credentials.data?.password)
-
+    console.log("hash completed")
     try {
         const user = await prisma.user.create({
             data: {
@@ -69,22 +70,40 @@ app.post("/signup", async (req, res) => {
                 email: credentials.data?.email,
             },
         })
+        console.log("Completed User creation")
         const payload = {
             userId: user.id,
             username: user.username,
             email: credentials.data?.email,
         }
-
-        const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "1d" })
-
-        res.status(200)
-            .cookie("authToken", token, {
-                secure: true,
-                sameSite: "none",
+        let token;
+        try{
+             token = jwt.sign(payload, JWT_SECRET, { expiresIn: "1d" })
+            console.log(token);
+        }
+        catch(e){
+            console.log(e)
+            return res.status(500).json({
+                msg: "Something went wrong while token authentication , Your browser doesn't supports cookies"
             })
-            .json({
-                token,
+        }
+        console.log("Token Signed")
+        try{
+            res.status(200)
+                .cookie("authToken", token, {
+                    secure: true,
+                    sameSite: "none",
+                })
+                .json({
+                    token,
+                })
+        }
+        catch{
+            console.log("fuckass browswer")
+            res.status(500).json({
+                msg: "Something went wrong while token authentication , Your browser doesn't supports cookies"
             })
+        }
     } catch (e) {
         return res.status(500).json({
             msg: "Something went wrong while signing up",
@@ -307,6 +326,6 @@ app.post("/messages", roomMiddleware, async (req, res) => {
     }
 })
 
-app.listen(port, () => {
-    console.log("connected to port" + port)
+app.listen(HTTP_PORT, () => {
+    console.log("connected to port" + HTTP_PORT)
 })
