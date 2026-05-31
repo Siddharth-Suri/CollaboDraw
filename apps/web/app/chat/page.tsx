@@ -4,7 +4,7 @@ import Cookies from "js-cookie"
 import { Input } from "@/components/ui/input"
 import { useEffect, useRef, useState } from "react"
 import jwt from "jsonwebtoken"
-
+import { NEXT_PUBLIC_WS_URL , NEXT_PUBLIC_HTTP_URL} from "@repo/common/public-env"
 export default function Chat() {
     let ws: WebSocket
 
@@ -56,14 +56,14 @@ export default function Chat() {
     useEffect(() => {
         async function credentials() {
             console.log("Connecting...")
-            ws = new WebSocket(process.env.NEXT_PUBLIC_WS_URL as string)
+            ws = new WebSocket(NEXT_PUBLIC_WS_URL as string)
             ws.onopen = async () => {
                 console.log("Connected to server")
                 setSocket(ws)
                 console.log("2nd effect")
                 console.log(roomIdRef)
                 const res = await fetch(
-                    `${process.env.NEXT_PUBLIC_HTTP_URL}/messages`,
+                    `${NEXT_PUBLIC_HTTP_URL}/messages`,
                     {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },

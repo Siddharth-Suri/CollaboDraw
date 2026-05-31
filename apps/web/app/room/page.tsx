@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@radix-ui/react-label"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-
+import { NEXT_PUBLIC_HTTP_URL } from "@repo/common/public-env"
 export default function Room() {
     const [roomName, setRoomName] = useState<string>("")
     const [roomPassword, setRoomPassword] = useState<string>("")
@@ -14,8 +14,8 @@ export default function Room() {
     async function callHandler(mode: "join" | "create") {
         const url =
             mode === "create"
-                ? `${process.env.NEXT_PUBLIC_HTTP_URL}/createroom`
-                : `${process.env.NEXT_PUBLIC_HTTP_URL}/verifyroom`
+                ? `${NEXT_PUBLIC_HTTP_URL}/createroom`
+                : `${NEXT_PUBLIC_HTTP_URL}/verifyroom`
 
         const payload =
             mode === "create"

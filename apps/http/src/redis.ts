@@ -1,6 +1,6 @@
 import { createClient, RedisClientType } from "redis"
-
-const redisUrl = process.env.REDIS_URL ?? "redis://localhost:6379"
+import {REDIS_URL} from "@repo/common/extras"
+const redisUrl = REDIS_URL ?? "redis://localhost:6379"
 
 const client: RedisClientType = createClient({
     url: redisUrl,

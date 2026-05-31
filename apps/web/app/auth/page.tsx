@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation"
 import { SignUpSchema, SignInSchema } from "@repo/common/types"
 import { Button } from "@/components/ui/button"
+import { NEXT_PUBLIC_HTTP_URL } from "@repo/common/public-env"
 import {
     Card,
     CardContent,
@@ -41,7 +42,7 @@ export default function AuthPage() {
         reset()
     }, [mode, reset])
 
-    const baseUrl = process.env.NEXT_PUBLIC_HTTP_URL || "http://localhost:3002";
+    const baseUrl = NEXT_PUBLIC_HTTP_URL
 
     const onSubmit = async (data: any) => {
         try {

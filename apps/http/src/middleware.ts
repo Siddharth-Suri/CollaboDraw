@@ -1,12 +1,8 @@
 import { NextFunction, Request, Response } from "express"
 import jwt from "jsonwebtoken"
-import { JWT_SECRET } from "./config.js"
+import { JWT_SECRET ,RATE_LIMIT_WINDOW_SECONDS , RATE_LIMIT_MAX_REQUESTS} from "@repo/common/extras"
 import { getRedisClient } from "./redis.js"
 
-const RATE_LIMIT_WINDOW_SECONDS = Number(
-    process.env.RATE_LIMIT_WINDOW_SECONDS ?? 60
-)
-const RATE_LIMIT_MAX_REQUESTS = Number(process.env.RATE_LIMIT_MAX_REQUESTS ?? 80)
 
 export const roomMiddleware = (
     req: Request,
@@ -48,7 +44,7 @@ export const rateLimiterMiddleware = async (
         const requests = await client.incr(key)
 
         if (requests === 1) {
-            await client.expire(key, RATE_LIMIT_WINDOW_SECONDS)
+            await client.expire(key, RATE_LIMIT_WINDOW_SECONDS )
         }
 
         if (requests > RATE_LIMIT_MAX_REQUESTS) {

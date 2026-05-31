@@ -1,6 +1,6 @@
 import express, { Response } from "express"
 import jwt from "jsonwebtoken"
-import { HTTP_PORT, JWT_SECRET } from "./config.js"
+import { HTTP_PORT, JWT_SECRET } from "@repo/common/extras"
 import { roomMiddleware, rateLimmiterMiddleware } from "./middleware.js"
 import { prisma } from "@repo/db/client"
 import { SignUpSchema, SignInSchema, roomSchema } from "@repo/common/types"
@@ -18,7 +18,7 @@ const app = express()
 const saltRounds = 7
 
 console.log(process.cwd());
-console.log(process.env.JWT_SECRET);
+
 app.use(cookieParser())
 app.use(express.json())
 app.use(

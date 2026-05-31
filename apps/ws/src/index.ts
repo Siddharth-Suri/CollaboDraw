@@ -2,7 +2,7 @@ import WebSocket, { WebSocketServer } from "ws"
 import { prisma } from "@repo/db/client"
 import cookie from "cookie"
 import jwt, { JwtPayload } from "jsonwebtoken"
-import { JWT_SECRET, WS_PORT } from "./config.js"
+import { JWT_SECRET, WS_PORT } from "@repo/common/extras"
 import {
     CascadeValue,
     UserConnection,
