@@ -1,9 +1,10 @@
 # Hermit
 
-Hermit is a **blazingly fast WebSocket-based chat application** designed to support multiple concurrent users. It utilizes modern web technologies to deliver a scalable, type safe and responsive architecture.
+Hermit is a **blazingly fast WebSocket based chat application** designed to support multiple concurrent users. It utilizes modern web technologies to deliver a scalable, type safe and responsive architecture.
 
-
-https://github.com/user-attachments/assets/1c2ffa52-cf85-4cbf-822d-348ba20f32d2
+Demo Video : 
+[YouTube](https://youtu.be/laflNmoFUfM)
+[Github](/assets/Hermit-Recording.mp4)
 
 
 ## Table of Contents
@@ -17,24 +18,18 @@ https://github.com/user-attachments/assets/1c2ffa52-cf85-4cbf-822d-348ba20f32d2
 
 ## Features
 
-- Real time messaging via **WebSockets**
-- Quick rate limiting middlware with **Redis**
-- Inactive room deletion using **Cron**
-- **Prisma ORM** for handling migrations & type safety
+- Real time messaging via `WebSockets`
+- Quick rate limiting middlware with `Redis`
+- Inactive room deletion using `Cron`
+- `Prisma ORM` for handling migrations & type safety
 - Supports multiple concurrent users in different chat rooms
-- Persistent message storage with **PostgreSQL**
-- Responsive UI using **NextJs** and **ShadCn**
-- Scalable monorepo setup with **Turborepo**
-- Authentication using **JWT** and **Cookies**
-- Type-safe development with **TypeScript**
+- Persistent message storage with `PostgreSQL`
+- Responsive UI using `NextJs` and `ShadCn`
+- Scalable monorepo setup with `Turborepo`
+- Authentication using `JWT` and `Cookies`
+- Type safe development with `TypeScript`
 
 ---
-
-## Upcoming
-
-- Quick caching support with **Redis**  ✅
-- Rate limiting for security and scalibility ✅
-- Avatars and Account section
 
 ## Tech Stack
 

@@ -1,5 +1,4 @@
 "use client"
-
 import { useRouter } from "next/navigation"
 import { SignUpSchema, SignInSchema } from "@repo/common/types"
 import { Button } from "@/components/ui/button"
@@ -37,7 +36,6 @@ export default function AuthPage() {
         resolver: zodResolver(schema),
     })
 
-    // cleanup for mode switch (signup , sign in)
     useEffect(() => {
         reset()
     }, [mode, reset])
